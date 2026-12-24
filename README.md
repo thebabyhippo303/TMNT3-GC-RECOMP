@@ -18,6 +18,8 @@
 
 ---
 
+> **Playability Status:** Mostly playable according to DecompBuddy standards. A finished playthrough has not been completed yet.
+
 ## Built with Recomp Die Press
 
 This standalone release was produced with **Recomp Die Press**, TNRP's streamlined single-file port packaging system for **Linux x86-64 (`.run`)**, **Windows x64 (`.exe`)**, and **Android arm64 (`.apk`)**.
