@@ -6,7 +6,7 @@
 
 `build.py` checks the game ID and `main.dol` before it uses a disc.
 
-## Finished programs, version 0.1.1
+## Finished programs, version 0.1.2
 
 | System | File | SHA-256 |
 | :--- | :--- | :--- |
@@ -21,7 +21,7 @@ These record how the programs were made. They don't say how far the game has bee
 | Part | Source | Revision |
 | :--- | :--- | :--- |
 | Host | https://github.com/thebabyhippo303/Kami-No-Shinden | `9e01e422b768555d38527932767de7668082ea2d` |
-| Renderer | https://github.com/thebabyhippo303/eye-of-providence | `v0.1.17` |
+| Renderer | https://github.com/thebabyhippo303/eye-of-providence | `v0.1.18` |
 | Lifter | https://github.com/thebabyhippo303/Nimbus-Lifter | `3afce85e80091062fe991789825548c9d95c1408` |
 | SDL 3.4.10 | https://github.com/libsdl-org/SDL | `12b34280415ec8418c864408b93d008a20a6530687ee613d60bfbd20411f2785` (archive SHA-256) |
 

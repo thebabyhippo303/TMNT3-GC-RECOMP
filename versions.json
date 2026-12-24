@@ -7,19 +7,19 @@
   },
   "renderer": {
     "repo": "thebabyhippo303/eye-of-providence",
-    "version": "v0.1.17",
+    "version": "v0.1.18",
     "assets": {
       "linux": {
-        "name": "eye-of-providence-0.1.17-linux-x86_64.tar.gz",
-        "sha256": "ae5e860bd63f8b3be70ded0cd0b41f53a473e5312e379a8bbb41826845a8a6f2"
+        "name": "eye-of-providence-0.1.18-linux-x86_64.tar.gz",
+        "sha256": "470fe57b0533c1d61f88aa53052193f3721b06313f2c2db0373850f280fc68f4"
       },
       "windows": {
-        "name": "eye-of-providence-0.1.17-windows-x86_64.zip",
-        "sha256": "cd1306b8ae9a977e6a60a2db094097379727a2de5a6da4c4a328e44673b759fa"
+        "name": "eye-of-providence-0.1.18-windows-x86_64.zip",
+        "sha256": "36da81143361f96ae1c3c38a6eea6a5c7a8738a137b52089117942feb50d26cb"
       },
       "android": {
-        "name": "eye-of-providence-0.1.17-android-arm64.zip",
-        "sha256": "3bccdaae3134a71042a9d24e5e9da84f2e1e7f63a59bd4836e6d111cdec6588f"
+        "name": "eye-of-providence-0.1.18-android-arm64.zip",
+        "sha256": "e99645c111e9298bc2456d90ee72a5676ea9d8718c59156987b9fd8252b610a4"
       }
     },
     "asset_patterns": {
