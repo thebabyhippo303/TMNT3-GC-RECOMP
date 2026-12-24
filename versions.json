@@ -1,25 +1,25 @@
 {
   "host": {
     "repo": "thebabyhippo303/Kami-No-Shinden",
-    "version": "main @ 9e01e42",
-    "commit": "9e01e422b768555d38527932767de7668082ea2d",
-    "tree_sha256": "a0b5a7edd37e381bf87a505b36a2dc44c28a26bfc97e7834dc889450f755d6a3"
+    "version": "main @ 5edcd97",
+    "commit": "5edcd97a8040bb4d02544514998df20b15785244",
+    "tree_sha256": "8384be75283f2c25d3f6c85cc5dd085afd51cc3ea3e7367950b0cc8d315219a1"
   },
   "renderer": {
     "repo": "thebabyhippo303/eye-of-providence",
-    "version": "v0.1.18",
+    "version": "v0.1.21",
     "assets": {
       "linux": {
-        "name": "eye-of-providence-0.1.18-linux-x86_64.tar.gz",
-        "sha256": "470fe57b0533c1d61f88aa53052193f3721b06313f2c2db0373850f280fc68f4"
+        "name": "eye-of-providence-0.1.21-linux-x86_64.tar.gz",
+        "sha256": "2551a020548d026fefdcdaf93ebf3a9ae80ef3b51b33630001e7fc70272f46fe"
       },
       "windows": {
-        "name": "eye-of-providence-0.1.18-windows-x86_64.zip",
-        "sha256": "36da81143361f96ae1c3c38a6eea6a5c7a8738a137b52089117942feb50d26cb"
+        "name": "eye-of-providence-0.1.21-windows-x86_64.zip",
+        "sha256": "452f2fc1fb8403a6d357df50ded9d2469e94990e5f75ea3dce490770827756c3"
       },
       "android": {
-        "name": "eye-of-providence-0.1.18-android-arm64.zip",
-        "sha256": "e99645c111e9298bc2456d90ee72a5676ea9d8718c59156987b9fd8252b610a4"
+        "name": "eye-of-providence-0.1.21-android-arm64.zip",
+        "sha256": "7cc1b63bfff7eee197c1737740895d88caea48b65997308823ec29d531c84d23"
       }
     },
     "asset_patterns": {
