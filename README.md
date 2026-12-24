@@ -51,7 +51,7 @@ Download the standalone launcher for your platform, open it, pick your legally d
 - **Fast movie playback & shadows:** Includes a vectorized CRI Sofdec YCbCr → RGBA8 tile kernel (~21× faster frame decode) and `NIMBUS_OWN_DRAWS` support for the game's direct shadow draw headers.
 - **Saves & save states:** Memory card saves and full-state save/load (`F5` / `F7` and `F1` menu).
 - **HD texture packs:** Load custom texture packs directly through the launcher.
-- **Known limitation:** Multiplayer is still being worked on.
+- **Local multiplayer:** **Local 2-player** (selected through the launcher) is confirmed working! **4-player local** support is coming soon.
 
 ### Release Stack (`v0.1.0`)
 
