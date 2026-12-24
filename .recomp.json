@@ -1,0 +1,23 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "TMNT3",
+  "system": "GameCube",
+  "type": "recomp",
+  "original": {
+    "region": "USA",
+    "serial": "G3QEA4"
+  },
+  "project": "TMNT3 Recomp",
+  "status": "in-progress",
+  "targets": [
+    "Linux",
+    "Windows",
+    "Android"
+  ],
+  "toolchain": [
+    "Nimbus Lifter",
+    "Kami-No-Shinden",
+    "Eye of Providence"
+  ],
+  "approach": "Ahead-of-time static recompilation of the game's PowerPC code to C, with a native host and a Vulkan renderer"
+}

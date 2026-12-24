@@ -1,0 +1,26 @@
+{
+  "title": "TMNT3",
+  "slug": "tmnt3-g3qea4",
+  "version": "0.1.0",
+  "android_package": "org.nimbusrecomp.tmnt3",
+  "games": [
+    {
+      "id": "G3QEA4",
+      "title": "TMNT3",
+      "console": "gc",
+      "main_dol_sha256": "9c78cee8e5a13636738e79abf660579620092901ac26392e00fb4e42ae60360f",
+      "target_fps": 0,
+      "idle": "",
+      "lift": {
+        "folder": "lift",
+        "options": [
+          "--pipeline",
+          "chain",
+          "--opt",
+          "O2"
+        ],
+        "disc_files": []
+      }
+    }
+  ]
+}

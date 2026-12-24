@@ -1,0 +1,29 @@
+# Build output. work/ holds code generated from your disc: never publish it.
+/work/
+/dist/
+__pycache__/
+
+# Game data
+*.iso
+*.gcm
+*.rvz
+*.wia
+*.gcz
+*.ciso
+*.7z
+*.zip
+*.dol
+*.rel
+*.gci
+*.raw
+*.krec
+*.profraw
+*.profdata
+
+# Keys
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env

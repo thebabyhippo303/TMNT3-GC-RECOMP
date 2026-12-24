@@ -1,0 +1,217 @@
+{
+ "recipes": {
+  "linux": {
+   "parse": [
+    "-O2",
+    "-march=x86-64-v3",
+    "-fexcess-precision=standard",
+    "-fno-semantic-interposition",
+    "-fno-plt",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Xclang",
+    "-disable-llvm-passes",
+    "-emit-llvm"
+   ],
+   "bitcode": [
+    "-O2",
+    "-march=x86-64-v3",
+    "-fPIC",
+    "-flto=thin",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wno-override-module"
+   ],
+   "link": [
+    "-shared",
+    "-flto=thin",
+    "-march=x86-64-v3",
+    "-Wl,-Bsymbolic",
+    "-Wl,--emit-relocs",
+    "-Wl,--gc-sections",
+    "-Wl,--build-id=sha1",
+    "-Wl,-plugin-opt,O2",
+    "-Wl,--thinlto-jobs={jobs}"
+   ],
+   "bolt_link": [
+    "-Wl,-init=nimbus_dt_init",
+    "-Wl,-fini=nimbus_dt_fini"
+   ],
+   "module_link": [
+    "-Wl,-plugin-opt,O2"
+   ]
+  },
+  "windows": {
+   "drop": [
+    "-fPIC"
+   ],
+   "parse": [
+    "-O2",
+    "-march=x86-64-v3",
+    "-fexcess-precision=standard",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Xclang",
+    "-disable-llvm-passes",
+    "-emit-llvm"
+   ],
+   "bitcode": [
+    "-O2",
+    "-march=x86-64-v3",
+    "-flto=thin",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wno-override-module"
+   ],
+   "link": [
+    "-shared",
+    "-O2",
+    "-march=x86-64-v3",
+    "-flto=thin",
+    "-Wl,--gc-sections",
+    "-Wl,-Xlink=/opt:lldltojobs={jobs}"
+   ]
+  },
+  "android": {
+   "drop": [
+    "-fPIC"
+   ],
+   "parse": [
+    "-O2",
+    "-march=armv8-a",
+    "-fsigned-char",
+    "-mtune=cortex-a76",
+    "-fomit-frame-pointer",
+    "-momit-leaf-frame-pointer",
+    "-fPIE",
+    "-fdirect-access-external-data",
+    "-fno-semantic-interposition",
+    "-fexcess-precision=standard",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Xclang",
+    "-disable-llvm-passes",
+    "-emit-llvm"
+   ],
+   "bitcode": [
+    "-O3",
+    "-march=armv8-a",
+    "-fsigned-char",
+    "-mtune=cortex-a76",
+    "-fomit-frame-pointer",
+    "-momit-leaf-frame-pointer",
+    "-fPIE",
+    "-fdirect-access-external-data",
+    "-flto=thin",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wno-override-module"
+   ],
+   "link": [
+    "-shared",
+    "-flto=thin",
+    "-march=armv8-a",
+    "-mcpu=cortex-a76",
+    "-Wl,-plugin-opt=mcpu=generic",
+    "-Wl,-Bsymbolic",
+    "-Wl,-z,max-page-size=16384",
+    "-Wl,--gc-sections",
+    "-Wl,--build-id=sha1",
+    "-Wl,-plugin-opt,O3",
+    "-Wl,--emit-relocs",
+    "-Wl,--pack-dyn-relocs=none",
+    "-Wl,-mllvm,-enable-machine-outliner=never",
+    "-Wl,-init=nimbus_dt_init",
+    "-Wl,-fini=nimbus_dt_fini",
+    "-Wl,--thinlto-jobs={jobs}"
+   ],
+   "module_link": [
+    "-mcpu=cortex-a76",
+    "-Wl,-plugin-opt=mcpu=generic",
+    "-Wl,-plugin-opt,O3",
+    "-Wl,-mllvm,-enable-machine-outliner=never"
+   ],
+   "split": [
+    "-fsplit-machine-functions"
+   ],
+   "split_link": [
+    "-Wl,-mllvm,-enable-split-machine-functions"
+   ]
+  }
+ },
+ "abi_data": [
+  "hy_enabled",
+  "hy_repl_addrs",
+  "hy_repl_count",
+  "hy_repl_hits",
+  "nimbus_core_build_id_v1",
+  "nimbus_gx_curthread",
+  "nimbus_gx_draw_open",
+  "nimbus_gx_draw_raw",
+  "nimbus_gx_last_slot",
+  "nimbus_gx_lift",
+  "nimbus_gx_partial_raw",
+  "nimbus_gx_scope_off",
+  "nimbus_gx_scopes",
+  "nimbus_gx_stream",
+  "nimbus_gx_table",
+  "nimbus_gx_tail_n",
+  "nimbus_gx_tail_thread",
+  "nimbus_irq_pending",
+  "nimbus_rel_bss_delta",
+  "nimbus_rel_delta",
+  "nimbus_rel_place",
+  "sagas_fastmem_base",
+  "sagas_fixed_ram_base",
+  "sagas_fp_fast",
+  "sagas_gp_buf",
+  "sagas_gp_cap",
+  "sagas_gp_direct",
+  "sagas_gp_n",
+  "sagas_hybrid_has_calls",
+  "sagas_lcache",
+  "sagas_sc_hle",
+  "sagas_vmem"
+ ],
+ "abi_func": [
+  "nimbus_agb_get_module",
+  "nimbus_cpu_init",
+  "nimbus_dt_fini",
+  "nimbus_dt_init",
+  "nimbus_get_module",
+  "nimbus_gx_api",
+  "nimbus_gx_scope_depth",
+  "nimbus_gx_spill",
+  "nimbus_iop_get_module",
+  "nimbus_ppc_mem_read16_slow",
+  "nimbus_ppc_mem_read32_slow",
+  "nimbus_ppc_mem_read64_slow",
+  "nimbus_ppc_mem_read8_slow",
+  "nimbus_ppc_mem_write16_slow",
+  "nimbus_ppc_mem_write32_slow",
+  "nimbus_ppc_mem_write64_slow",
+  "nimbus_ppc_mem_write8_slow",
+  "nimbus_ppc_mfspr",
+  "nimbus_ppc_mtspr",
+  "nimbus_ppc_rfi",
+  "nimbus_ppc_set_fp_status_exact",
+  "nimbus_ppc_take_exception",
+  "nimbus_prof_flush",
+  "nimbus_prof_reset",
+  "nimbus_ps2_get_module",
+  "nimbus_ps2_vu0_aot",
+  "nimbus_ps2_vu1_aot",
+  "nimbus_psp_get_module",
+  "sagas_bridge_run",
+  "sagas_bridge_set_service",
+  "sagas_dispatch",
+  "sagas_fastmem_extable",
+  "staticrecomp_get_module"
+ ]
+}

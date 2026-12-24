@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "target": "gc",
+  "options": {
+    "gx_profile": "gx.json",
+    "modules": "all"
+  },
+  "id": "G3QEA4"
+}
