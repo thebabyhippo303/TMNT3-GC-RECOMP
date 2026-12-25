@@ -45,10 +45,28 @@ def _replace_once(text: str, old: str, new: str, label: str) -> str:
 def _patch_nimbus_hand_gx(src: Path) -> None:
     p = src / "nimbus_hand_gx.h"
     txt = _read(p)
+    changed = False
     line = "#define NIMBUS_OWN_DRAWS 1  /* G3QEA4: the game has a GXBegin and also writes draw headers itself (803D4E9C, 803D5F1C) */\n"
-    if line in txt:
-        return
-    _write(p, line + txt)
+    if line not in txt:
+        txt = line + txt
+        changed = True
+    lift_anchor = "static inline __attribute__((always_inline)) void ngx_scope_exit(uint32_t* d) {\n  (*d)--;\n  ngx__decode_pending(nimbus_gx_stream);\n}"
+    lift_patch = (
+        "static inline __attribute__((always_inline)) void ngx_scope_exit(uint32_t* d) {\n"
+        "  (*d)--;\n"
+        "#ifdef NIMBUS_OWN_DRAWS\n"
+        "  /* G3QEA4: a complete GXBegin draw may have the game's own draws behind it (803D4E9C, 803D5F1C). It leaves here, so that\n"
+        "     they are decoded with it: outside every scope they could only go on as raw bytes, which the renderer drops. */\n"
+        "  if (__builtin_expect(nimbus_gx_draw_open != 0u, 0) && nimbus_gx_lift) nimbus_gx_lift(2);\n"
+        "#endif\n"
+        "  ngx__decode_pending(nimbus_gx_stream);\n"
+        "}"
+    )
+    if lift_anchor in txt:
+        txt = _replace_once(txt, lift_anchor, lift_patch, "nimbus_hand_gx.h ngx_scope_exit")
+        changed = True
+    if changed:
+        _write(p, txt)
 
 
 def _patch_direct_c(src: Path) -> None:
