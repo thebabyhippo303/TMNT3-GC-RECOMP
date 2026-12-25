@@ -27,5 +27,9 @@ final class Paths {
         File ext = c.getExternalFilesDir("logs");
         return new File(ext != null ? dir(ext) : dir(new File(work(c), "logs")), "last-run.log");
     }
+    static File shadersExportDir(Context c) {
+        File ext = c.getExternalFilesDir("shaders");
+        return ext != null ? dir(ext) : dir(new File(work(c), "shaders-export"));
+    }
     static File dir(File f) { f.mkdirs(); return f; }
 }

@@ -270,8 +270,11 @@ with turns.alone(locks, "Linking"):
             files = [*files, *strong_symbols(im)]
         else:
             joined = objects / f"{im.prefix}image.o"
+            # The counters' runtime comes in once, with the last link. With a copy in every module they all handed out the same
+            # memory for their lists, and the training of a game with several modules could run in a circle for ever.
+            use = profile_flags if mode != "count" else []
             run([cc, *lld, "-r", "-nostdlib", *[f for f in recipe["bitcode"] if f.startswith(("-O", "-m", "-flto", "-fPI", "-fdirect"))],
-                 *recipe.get("module_link", []), *profile_flags, "-o", joined, *files], f"Linking module {im.prefix}", work)
+                 *recipe.get("module_link", []), *use, "-o", joined, *files], f"Linking module {im.prefix}", work)
             files = [joined]
         prefix_symbols(im, files)
         ready += files

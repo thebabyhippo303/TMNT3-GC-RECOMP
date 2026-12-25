@@ -2,8 +2,8 @@
 <resources>
   <string name="app_name" translatable="false">TMNT3</string>
   <string name="shader_seed_digest" translatable="false" />
-  <string name="eop_version" translatable="false">v0.1.16</string>
-  <string name="kami_version" translatable="false">main @ 9e01e42</string>
+  <string name="eop_version" translatable="false">v0.1.23</string>
+  <string name="kami_version" translatable="false">main @ 5edcd97</string>
   <string-array name="game_ids" translatable="false">
     <item>G3QEA4</item>
   </string-array>

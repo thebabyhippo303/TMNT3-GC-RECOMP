@@ -39,7 +39,7 @@ import java.util.List;
 
 /** The Nimbus Recompilation Project: Android launcher for one game or several. */
 public class LauncherActivity extends Activity {
-    private static final int PICK_DISC = 1, PICK_PACK = 2, PICK_TREE = 3, PICK_SAVES_OUT = 6, PICK_SAVES_IN = 7;
+    private static final int PICK_DISC = 1, PICK_PACK = 2, PICK_TREE = 3, PICK_SAVES_OUT = 6, PICK_SAVES_IN = 7, PICK_SHADERS_OUT = 8;
 
     private int game;                               // which of the program's games is shown
     private String[] gameIds, gameTitles, gameDols;
@@ -291,7 +291,7 @@ public class LauncherActivity extends Activity {
 
         LinearLayout more = row(dp(8));
         more.setPadding(0, dp(10), 0, 0);
-        more.addView(pillButton("Saves…", v -> chooseSaves()), weighted());
+        more.addView(pillButton("Saves & Shaders…", v -> chooseSaves()), weighted());
         more.addView(pillButton("Controls & About", v -> about()), weighted());
         launchCard.addView(more);
 
@@ -303,6 +303,7 @@ public class LauncherActivity extends Activity {
         showGame(game);
         stage.post(() -> (playBtn.isEnabled() ? playBtn : chooseDiscBtn).requestFocus());       // for controllers
         firstAccess();
+        mirrorShadersAsync();
     }
 
     private FrameLayout bannerBox;
@@ -401,6 +402,7 @@ public class LauncherActivity extends Activity {
         String how = howItEnded();
         footerNote.setText(how);
         readEopSettings();                          // the game's menu may have changed them
+        mirrorShadersAsync();
         refreshUi();
         if (!how.equals("Game closed."))
             new AlertDialog.Builder(this).setTitle("How the game ended").setMessage(how + "\n\nYour saves are kept.")
@@ -642,6 +644,7 @@ public class LauncherActivity extends Activity {
         Uri uri = data.getData();
         if (req == PICK_DISC) takeDisc(uri);
         else if (req == PICK_SAVES_OUT || req == PICK_SAVES_IN) moveSaves(uri, req == PICK_SAVES_OUT);
+        else if (req == PICK_SHADERS_OUT) exportShaders(uri);
         else if (req == PICK_PACK) {
             prefs.edit().putString("last_pack_uri", uri.toString()).apply();
             importPackAsync(uri, false);
@@ -890,12 +893,29 @@ public class LauncherActivity extends Activity {
         }
     }
 
-    // ---------------- saves
+    // ---------------- saves & shaders
+    private void mirrorShadersAsync() {
+        new Thread(() -> SaveFiles.mirrorShaders(this), "tnrp-shader-mirror").start();
+    }
+
     private void chooseSaves() {
         if (busy) return;
-        new AlertDialog.Builder(this).setTitle("Saves of " + gameTitle)
-                .setItems(new CharSequence[]{"Copy them to a folder…", "Bring saves in from a folder…"}, (d, which) -> pickDirectory(which == 0 ? PICK_SAVES_OUT : PICK_SAVES_IN))
+        String heading = gameIds.length > 1 ? "Saves & Shaders" : "Saves & Shaders · " + gameTitle;
+        new AlertDialog.Builder(this).setTitle(heading)
+                .setItems(new CharSequence[]{
+                        "Copy saves of " + gameTitle + " to a folder…",
+                        "Bring saves of " + gameTitle + " in from a folder…",
+                        "Export captured shaders…"
+                }, (d, which) -> pickDirectory(which == 0 ? PICK_SAVES_OUT : which == 1 ? PICK_SAVES_IN : PICK_SHADERS_OUT))
                 .setNegativeButton(android.R.string.cancel, null).show();
+    }
+
+    private void exportShaders(Uri tree) {
+        final String label = gameIds.length > 1 ? getString(R.string.app_name) : gameTitle;
+        inBackground("Exporting captured shaders…", false, () -> {
+            SaveFiles.ShaderExport r = SaveFiles.copyShadersOut(this, tree, label);
+            done("Exported " + r.count + (r.count == 1 ? " shader" : " shaders") + " to \"" + r.folder + "\" (" + ShaderSeed.NAME + ").", null);
+        });
     }
 
     private void moveSaves(Uri tree, boolean out) {

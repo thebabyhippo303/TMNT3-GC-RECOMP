@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.nimbusrecomp.launcher" android:versionCode="100" android:versionName="0.1.0">
+    package="org.nimbusrecomp.launcher" android:versionCode="104" android:versionName="0.1.4">
   <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="34"/>
   <uses-feature android:glEsVersion="0x00030000"/>
   <uses-feature android:name="android.hardware.vulkan.version" android:version="0x401000" android:required="true"/>

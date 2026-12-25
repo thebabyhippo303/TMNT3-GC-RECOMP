@@ -15,10 +15,12 @@
 #include "tnrp_theme.hpp"
 
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <ctime>
 #include <filesystem>
 #include <mutex>
 #include <string>
@@ -48,7 +50,7 @@ enum class Panel { None, About, Ended, Pack, Find };
 // What a file or folder window of the system answered, from whatever thread it answers.
 struct Picked {
     std::mutex mu;
-    std::string disc, pack, error;
+    std::string disc, pack, shaders, error;
 } g_picked;
 
 void picked(std::string Picked::* where, const char* const* list) {
@@ -58,6 +60,7 @@ void picked(std::string Picked::* where, const char* const* list) {
 }
 void SDLCALL on_disc_picked(void*, const char* const* list, int) { picked(&Picked::disc, list); }
 void SDLCALL on_pack_picked(void*, const char* const* list, int) { picked(&Picked::pack, list); }
+void SDLCALL on_shaders_picked(void*, const char* const* list, int) { picked(&Picked::shaders, list); }
 
 fs::path exe_dir() {
     const char* base = SDL_GetBasePath();
@@ -249,7 +252,7 @@ constexpr std::pair<const char*, const char*> kKeys[] = {
 enum Id {
     kNone = 0, kPlay, kTwo, kDisc, kStopImport, kTextures, kMovies, kFolder, kFind,
     kTabFirst, kTabLast = kTabFirst + kTabs - 1,
-    kScale1, kScale6 = kScale1 + 5, kFullscreen, kVsync, kHud, kVolDown, kVolUp,
+    kScale1, kScale6 = kScale1 + 5, kFullscreen, kVsync, kHud, kVolDown, kVolUp, kExportShaders,
     kPadBack, kPadNext, kAbout,
     kHost, kJoin, kHostBox, kNameBox,
     kClosePanel, kOpenLog, kPackFile, kPackFolder, kPackRemove,
@@ -490,6 +493,53 @@ struct App {
         if (as_folder) SDL_ShowOpenFolderDialog(on_pack_picked, nullptr, win, nullptr, false);
         else SDL_ShowOpenFileDialog(on_pack_picked, nullptr, win, filters, 2, nullptr, false);
     }
+    void ask_shaders() {
+        std::error_code ec;
+        const fs::path src = session / "cache" / "pipeline_cache.db";
+        if (!fs::is_regular_file(src, ec) || fs::file_size(src, ec) == 0) {
+            say("No shaders have been captured yet. Play the game once first.", true);
+            return;
+        }
+        SDL_ShowOpenFolderDialog(on_shaders_picked, nullptr, win, nullptr, false);
+    }
+    void export_shaders(const std::string& dest) {
+        std::error_code ec;
+        const fs::path cache = session / "cache", src = cache / "pipeline_cache.db";
+        if (!fs::is_regular_file(src, ec) || fs::file_size(src, ec) == 0) {
+            say("No shaders have been captured yet. Play the game once first.", true);
+            return;
+        }
+        std::string clean;
+        for (unsigned char c : (several ? program.title : meta().title)) {
+            if (std::isalnum(c) || c == ' ' || c == '-' || c == '_') clean.push_back(char(c));
+        }
+        while (!clean.empty() && clean.back() == ' ') clean.pop_back();
+        if (clean.empty()) clean = several ? program.slug : meta().id;
+        std::time_t t = std::time(nullptr);
+        std::tm lt{};
+#if defined(_WIN32)
+        localtime_s(&lt, &t);
+#else
+        localtime_r(&t, &lt);
+#endif
+        char stamp[32];
+        std::snprintf(stamp, sizeof stamp, "%04d-%02d-%02d %02d%02d", lt.tm_year + 1900, lt.tm_mon + 1, lt.tm_mday, lt.tm_hour, lt.tm_min);
+        const fs::path out_dir = fs::u8path(dest) / fs::u8path(clean + " shaders " + stamp);
+        fs::create_directories(out_dir, ec);
+        if (ec) { say("That folder can't be written to. Choose another one.", true); return; }
+        const fs::path dst = out_dir / "initial_pipeline_cache.db";
+        fs::copy_file(src, dst, fs::copy_options::overwrite_existing, ec);
+        if (ec) { say("The shader cache couldn't be copied there.", true); return; }
+        const fs::path wal = cache / "pipeline_cache.db-wal";
+        if (fs::is_regular_file(wal, ec) && fs::file_size(wal, ec) > 0) {
+            fs::copy_file(wal, out_dir / "initial_pipeline_cache.db-wal", fs::copy_options::overwrite_existing, ec);
+        }
+        const uint64_t sz = fs::file_size(dst, ec);
+        char kb[32];
+        if (sz >= (1ull << 20)) std::snprintf(kb, sizeof kb, "%.1f MB", double(sz) / double(1ull << 20));
+        else std::snprintf(kb, sizeof kb, "%d KB", int(std::max<uint64_t>(1, (sz + 1023) >> 10)));
+        say("Exported shaders to " + out_dir.filename().u8string() + " (" + kb + ").");
+    }
 
     // ---- playing
     void play(const std::string& lan, bool two) {
@@ -707,6 +757,7 @@ struct App {
             case kHud: keep(picture.set_hud(!picture.hud)); break;
             case kVolDown: keep(picture.set_volume(picture.volume - 10)); break;
             case kVolUp: keep(picture.set_volume(picture.volume + 10)); break;
+            case kExportShaders: ask_shaders(); break;
             case kPadBack: pad_menu(-1); break;
             case kPadNext: pad_menu(1); break;
             case kAbout: panel = Panel::About; focus = kClosePanel; break;
@@ -993,6 +1044,10 @@ struct App {
         const Rect bar{x + 56.f, y + 13.f, w - 112.f, 8.f};
         fill_rrect(ren, bar, 4.f, kTrack, kTrack);
         if (picture.volume > 0) fill_rrect(ren, {bar.x, bar.y, bar.w * (float(picture.volume) / 100.f), bar.h}, 4.f, kTeal, kMint);
+        y += 52.f;
+        fonts.small_b.draw(ren, x, y, "CAPTURED SHADERS", kGold);
+        y += 22.f;
+        button({x, y, w, 38.f}, "Export captured shaders...", kExportShaders, Plain, !game.running());
     }
 
     void draw_controls(float x, float y, float w, float bottom) {
@@ -1293,17 +1348,19 @@ int main(int argc, char** argv) {
     const uint64_t start = SDL_GetTicks();
     int frames = 0;
     while (!app.quit) {
-        std::string got_disc, got_pack, failed;
+        std::string got_disc, got_pack, got_shaders, failed;
         {
             std::lock_guard<std::mutex> lk(g_picked.mu);
             got_disc.swap(g_picked.disc);
             got_pack.swap(g_picked.pack);
+            got_shaders.swap(g_picked.shaders);
             failed.swap(g_picked.error);
         }
         if (!failed.empty()) app.say("The system's file window can't be opened (" + failed + "). Drop the file on this window.", true);
         if (!app.game.running() && !app.import.running()) {
             if (!got_disc.empty()) app.take_disc(got_disc);
             else if (!got_pack.empty()) app.take_pack(got_pack, app.pack_is_movies);
+            else if (!got_shaders.empty()) app.export_shaders(got_shaders);
         }
         if (app.import.ended()) app.import_ended();
         for (SDL_Event e; SDL_PollEvent(&e);) app.event(e);

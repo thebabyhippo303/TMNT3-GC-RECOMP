@@ -1,7 +1,7 @@
 {
   "title": "TMNT3",
   "slug": "tmnt3-g3qea4",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "android_package": "org.nimbusrecomp.tmnt3",
   "games": [
     {
@@ -17,7 +17,7 @@
           "--pipeline",
           "chain",
           "--opt",
-          "O2"
+          "O2 + ThinLTO"
         ],
         "disc_files": []
       }
