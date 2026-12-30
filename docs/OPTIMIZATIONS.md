@@ -15,7 +15,7 @@ Running `lift/optimizations/apply.py` on a clean stock Nimbus Lifter (`3afce85`)
   - `tmnt3_loop.h` — whole-pass fast-path kernel for the background reset-button / DVD drive-status polling thread (`func_8007EB40`).
   - `tmnt3_rest.h` — inline `ppc_fctiw` fast path for finite values fitting `s32`.
 - **Modified emitted files** (16 files; every fast path validates all preconditions before touching state and falls back to the unmodified lifted body otherwise):
-  - `nimbus_hand_gx.h` — adds `#define NIMBUS_OWN_DRAWS 1`.
+  - `nimbus_hand_gx.h` — adds `#define NIMBUS_OWN_DRAWS 1` and lifts open draws at `ngx_scope_exit` so shadow draw headers emitted after a `GXBegin` leave as typed draws rather than dropped raw bytes.
   - `direct.c` — splits `sagas_dispatch` into a compact hot lookup path and `noinline, cold` fallback helpers (`sd_dispatch_general`, `sd_dispatch_alias`).
   - `funcs/sagas_dc.h` — includes `tmnt3_os.h` and `tmnt3_rest.h` and maps `nimbus_ppc_mftb`.
   - `funcs/sagas_dc_thunks.c` — routes the 3 hot OS leaf thunks (`80310E0C`, `80310E34`, `80314A5C`) through their inline `tmnt3_dct_*` helpers.
